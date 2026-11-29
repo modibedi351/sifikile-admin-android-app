@@ -1,0 +1,6 @@
+{
+  "appId": "za.co.sifikilefleet.admin",
+  "appName": "MzansiGo Admin",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
