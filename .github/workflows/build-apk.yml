@@ -35,6 +35,9 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+     - name: Sync Android project
+       run: npx cap sync android
+
       - name: Build APK
         working-directory: android
         run: |
