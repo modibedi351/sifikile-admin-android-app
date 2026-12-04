@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,42 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#061f38">
 <title>MzansiGo Admin | Sifikile Fleet</title>
+
 <style>
 :root{--navy:#061f38;--navy2:#0d365b;--orange:#ff8500;--paper:#f3f6fa;--ink:#10243a;--muted:#718096;--line:#dce4ed;--green:#168653;--red:#bd3d36}
 *{box-sizing:border-box}
-body{margin:0;background:#e8edf3;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{margin:0;background:#e8edf3;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-card{width:min(420px,100%);background:white;padding:28px;border-radius:20px;box-shadow:0 15px 50px #061f3820}
-.logo{width:48px;height:48px;border-radius:14px;background:var(--orange);display:grid;place-items:center;font-size:26px;font-weight:950;color:var(--navy);margin-bottom:18px}
-.login-card h1{font-size:24px;margin:0 0 6px}
-.login-card p{font-size:12px;color:var(--muted);line-height:1.6}
-.field{display:grid;gap:6px;margin-top:15px}
-.field label{font-size:11px;font-weight:800}
-.field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#f9fbfd;outline:none}
-.field input:focus{border-color:var(--orange)}
-.btn{background:var(--orange);color:var(--navy);font-weight:900;border-radius:9px;padding:10px 13px;font-size:11px}
-.btn.dark{background:var(--navy);color:white}
-.btn.ghost{background:#eaf0f6;color:var(--navy)}
-.btn.green{background:#e3f5eb;color:#116a40}
-.btn.red{background:#fff0ef;color:var(--red)}
-.btn.small{padding:7px 9px;font-size:10px}
-.btn:disabled{opacity:.5;cursor:wait}
-.login-card .btn{width:100%;margin-top:18px;padding:13px}
-.error{color:var(--red);font-size:11px;margin-top:12px;line-height:1.5}
-.app{max-width:1320px;min-height:100vh;margin:auto;background:var(--paper);display:grid;grid-template-columns:240px 1fr;box-shadow:0 12px 50px #061f3818}
+.app{max-width:1320px;min-height:100vh;margin:auto;background:var(--paper);display:grid;grid-template-columns:245px 1fr}
 .sidebar{background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;gap:25px}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 8px}
-.brand .logo{margin:0;width:43px;height:43px}
-.brand strong{display:block;font-size:14px;letter-spacing:.6px}
+.logo{width:43px;height:43px;border-radius:14px;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-size:25px;font-weight:950}
+.brand strong{display:block;font-size:15px;letter-spacing:.7px}
 .brand small{color:#c7d3df;font-size:10px;letter-spacing:2px}
 .nav-label{font-size:10px;color:#9fb2c7;letter-spacing:1.8px}
 .nav{display:grid;gap:6px}
-.nav button{background:transparent;color:#e1eaf3;text-align:left;padding:12px 13px;border-radius:11px;display:flex;gap:12px;font-weight:650;font-size:13px}
+.nav button{background:transparent;color:#e1eaf3;text-align:left;padding:12px 13px;border-radius:11px;font-weight:650;font-size:13px}
 .nav button.active,.nav button:hover{background:#ffffff18;color:var(--orange)}
-.nav span{font-size:18px;width:22px;text-align:center}
+.nav button span{display:inline-block;width:25px;font-size:17px}
 .side-bottom{margin-top:auto;border-top:1px solid #ffffff25;padding:17px 10px;color:#c7d3df;font-size:12px;line-height:1.6}
 .main{padding:25px 30px 42px;min-width:0}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:23px}
@@ -49,14 +31,15 @@ button{cursor:pointer;border:0}
 .topbar h1{font-size:25px;margin:5px 0 0}
 .admin{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800}
 .avatar{width:39px;height:39px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-weight:950}
-.page{display:none}.page.active{display:block}
+.page{display:none}
+.page.active{display:block}
 .hero{background:linear-gradient(115deg,var(--navy),var(--navy2));border-radius:20px;color:white;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:15px}
 .hero h2{font-size:27px;line-height:1.12;margin:8px 0}
-.hero p{color:#d8e3ee;font-size:12px;max-width:540px;line-height:1.6;margin:0}
+.hero p{color:#d8e3ee;font-size:12px;max-width:540px;line-height:1.6}
 .orange{color:var(--orange)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
 .stat{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}
-.stat small{color:var(--muted);font-size:9px;font-weight:850;letter-spacing:.6px}
+.stat small{color:var(--muted);font-size:9px;font-weight:850}
 .stat b{font-size:23px;display:block;margin:5px 0}
 .stat em{font-style:normal;color:var(--muted);font-size:10px}
 .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;margin-top:16px}
@@ -64,12 +47,19 @@ button{cursor:pointer;border:0}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .panel h3{margin:0;font-size:15px}
 .sub{color:var(--muted);font-size:11px;margin-top:4px}
+.btn{background:var(--orange);color:var(--navy);font-weight:900;border-radius:9px;padding:10px 13px;font-size:11px}
+.btn.dark{background:var(--navy);color:white}
+.btn.ghost{background:#eaf0f6;color:var(--navy)}
+.btn.green{background:#e3f5eb;color:#116a40}
+.btn.red{background:#fff0ef;color:var(--red)}
+.btn.small{padding:7px 9px;font-size:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
 .search{flex:1;min-width:170px}
-.search input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#f9fbfd;font-size:11px}
+.search input,.toolbar select,.field input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#f9fbfd;outline:none;color:var(--ink);font-size:11px}
 .table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th{text-align:left;color:var(--muted);font-size:9px;letter-spacing:.6px;padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{text-align:left;color:var(--muted);font-size:9px;padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{font-size:11px;padding:12px 9px;border-bottom:1px solid #edf1f5;vertical-align:middle}
 tr:last-child td{border-bottom:0}
 .person{font-weight:850}
@@ -83,38 +73,62 @@ tr:last-child td{border-bottom:0}
 .empty{padding:24px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed var(--line);border-radius:11px}
 .notice{padding:11px 13px;border-radius:10px;background:#fff3e5;color:#804600;font-size:11px;line-height:1.5;margin-top:12px}
 .bar-list{display:grid;gap:12px}
-.bar-row{display:grid;grid-template-columns:95px 1fr 30px;align-items:center;gap:8px;font-size:10px}
+.bar-row{display:grid;grid-template-columns:95px 1fr 35px;align-items:center;gap:8px;font-size:10px}
 .bar{height:8px;background:#edf1f5;border-radius:10px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--orange);border-radius:10px}
 .commission-card{background:var(--navy);color:white;border-radius:15px;padding:19px}
 .commission-card small{color:#cbd7e3;font-size:10px}
 .commission-card strong{font-size:31px;display:block;margin:7px 0}
-.commission-card p{font-size:10px;color:#cbd7e3;margin:0}
+.commission-card p{font-size:10px;color:#cbd7e3}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#061f38,#0d365b)}
+.login-card{width:min(420px,100%);background:white;border-radius:20px;padding:28px;box-shadow:0 20px 70px #0003}
+.login-logo{width:50px;height:50px;border-radius:15px;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-size:28px;font-weight:950;margin-bottom:18px}
+.login-card h1{font-size:23px;margin:0 0 6px}
+.login-card p{font-size:12px;color:var(--muted);line-height:1.5}
+.field{display:grid;gap:6px;margin-top:14px}
+.field label{font-size:10px;color:#596777;font-weight:850}
+.field input{font-size:13px;padding:12px}
+.login-card .btn{width:100%;margin-top:20px;padding:13px}
+.error{background:#fff0ef;color:var(--red);padding:10px;border-radius:9px;font-size:11px;margin-top:12px;display:none}
+.loading{text-align:center;padding:30px;color:var(--muted);font-size:12px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 17px;border-radius:11px;display:none;z-index:30;font-size:12px;max-width:90%;text-align:center}
 .mobilebar{display:none}
-@media(max-width:900px){.app{grid-template-columns:205px 1fr}.main{padding:20px}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.app{display:block}.sidebar{display:none}.main{padding:17px 13px 85px}.topbar h1{font-size:21px}.grid{grid-template-columns:1fr}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:8px 3px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}.mobilebar button{background:transparent;color:#e1eaf3;font-size:9px;display:grid;gap:3px;justify-items:center}.mobilebar button span{font-size:18px}.mobilebar button.active{color:var(--orange)}}
+@media(max-width:900px){.app{grid-template-columns:210px 1fr}.main{padding:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.app{display:block}.sidebar{display:none}.main{padding:17px 13px 85px}.topbar h1{font-size:21px}.hero{padding:20px}.hero h2{font-size:23px}.grid{grid-template-columns:1fr}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:8px 3px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}.mobilebar button{background:transparent;color:#e1eaf3;font-size:9px;display:grid;gap:3px;justify-items:center}.mobilebar button span{font-size:18px}.mobilebar button.active{color:var(--orange)}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.hero-art{display:none}}
 </style>
 </head>
+
 <body>
 
-<section class="login-wrap" id="loginScreen">
+<div id="loginScreen" class="login-screen">
  <div class="login-card">
-  <div class="logo">S</div>
+  <div class="login-logo">S</div>
+  <div class="eyebrow">SIFIKILE FLEET / ADMINISTRATION</div>
   <h1>MzansiGo Admin</h1>
-  <p>Sifikile Fleet administration. Sign in using your existing administrator account.</p>
+  <p>Sign in using your existing active Sifikile Fleet administrator account.</p>
   <form id="loginForm">
-   <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" required></div>
-   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+   <div class="field">
+    <label>Email address</label>
+    <input id="loginEmail" type="email" autocomplete="username" required>
+   </div>
+   <div class="field">
+    <label>Password</label>
+    <input id="loginPassword" type="password" autocomplete="current-password" required>
+   </div>
    <button class="btn" id="loginButton" type="submit">Sign in securely</button>
    <div class="error" id="loginError"></div>
   </form>
  </div>
-</section>
+</div>
 
 <div class="app hidden" id="adminApp">
+
 <aside class="sidebar">
- <div class="brand"><div class="logo">S</div><div><strong>SIFIKILE FLEET</strong><small>ADMIN CONTROL</small></div></div>
+ <div class="brand">
+  <div class="logo">S</div>
+  <div><strong>SIFIKILE FLEET</strong><small>ADMIN CONTROL</small></div>
+ </div>
  <div class="nav-label">OPERATIONS</div>
  <nav class="nav">
   <button class="active" data-page="overview"><span>⌂</span>Overview</button>
@@ -122,86 +136,189 @@ tr:last-child td{border-bottom:0}
   <button data-page="riders"><span>🏍</span>Riders</button>
   <button data-page="deliveries"><span>▤</span>Deliveries</button>
   <button data-page="commissions"><span>R</span>Commissions</button>
+  <button data-page="settings"><span>⚙</span>Settings</button>
  </nav>
- <div class="side-bottom">Live administration<br><b class="orange">Sifikile Fleet & Management</b><br><small>Connected to fleet API</small></div>
- <button class="btn ghost" onclick="logout()">Sign out</button>
+ <div class="side-bottom">
+  Live administration<br>
+  <b class="orange">Sifikile Fleet & Management</b><br>
+  <small>Connected to fleet database</small>
+ </div>
 </aside>
 
 <main class="main">
 <header class="topbar">
- <div><div class="eyebrow">SIFIKILE FLEET / ADMINISTRATION</div><h1 id="pageTitle">Operations overview</h1></div>
- <div class="admin"><div class="avatar">AD</div><div><span id="adminName">Administrator</span><div class="muted">Live control panel</div></div><button class="btn ghost small" onclick="logout()">Exit</button></div>
+ <div>
+  <div class="eyebrow">SIFIKILE FLEET / ADMINISTRATION</div>
+  <h1 id="pageTitle">Operations overview</h1>
+ </div>
+ <div class="admin">
+  <div class="avatar">AD</div>
+  <div>
+   <span id="adminName">Administrator</span>
+   <div class="muted">Live admin account</div>
+  </div>
+  <button class="btn ghost small" onclick="logout()">Log out</button>
+ </div>
 </header>
 
+<div id="pageLoading" class="loading hidden">Loading live Sifikile Fleet data…</div>
+
 <section class="page active" id="overview">
- <div class="hero"><div><div class="eyebrow orange">FLEET OPERATIONS CENTRE</div><h2>One dashboard.<br><span class="orange">Your whole delivery network.</span></h2><p>Live customer accounts, riders, deliveries and commission performance from your Sifikile Fleet database.</p></div><div style="font-size:60px">📊</div></div>
+ <div class="hero">
+  <div>
+   <div class="eyebrow orange">FLEET OPERATIONS CENTRE</div>
+   <h2>One dashboard.<br><span class="orange">Your whole delivery network.</span></h2>
+   <p>Monitor registered customers, riders, delivery activity and commission performance.</p>
+  </div>
+  <div class="hero-art">📊</div>
+ </div>
+
  <div class="stats">
   <div class="stat"><small>TOTAL CUSTOMERS</small><b id="customerMetric">0</b><em>Registered accounts</em></div>
-  <div class="stat"><small>ACTIVE RIDER ACCOUNTS</small><b id="riderMetric">0</b><em>Not suspended</em></div>
-  <div class="stat"><small>DELIVERIES IN PROGRESS</small><b id="deliveryMetric">0</b><em>Live delivery records</em></div>
-  <div class="stat"><small>COMMISSION EARNED</small><b id="commissionMetric">R0.00</b><em>Recorded commissions</em></div>
+  <div class="stat"><small>REGISTERED RIDERS</small><b id="riderMetric">0</b><em>Rider accounts</em></div>
+  <div class="stat"><small>ACTIVE DELIVERIES</small><b id="deliveryMetric">0</b><em>Open or assigned jobs</em></div>
+  <div class="stat"><small>COMMISSION EARNED</small><b id="commissionMetric">R0.00</b><em>Recorded commission</em></div>
  </div>
+
  <div class="grid">
-  <div class="panel"><div class="panel-head"><div><h3>Recent deliveries</h3><div class="sub">Latest database records</div></div><button class="btn ghost small" onclick="showPage('deliveries')">View deliveries</button></div><div id="recentDeliveries"></div></div>
-  <div class="panel"><div class="panel-head"><div><h3>Delivery status</h3><div class="sub">Current job distribution</div></div></div><div class="bar-list" id="statusBars"></div></div>
+  <div class="panel">
+   <div class="panel-head">
+    <div><h3>Recent deliveries</h3><div class="sub">Latest jobs from the database</div></div>
+    <button class="btn ghost small" onclick="showPage('deliveries')">View deliveries</button>
+   </div>
+   <div id="recentDeliveries"></div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><div><h3>Delivery status</h3><div class="sub">Current job distribution</div></div></div>
+   <div class="bar-list" id="statusBars"></div>
+  </div>
  </div>
 </section>
 
 <section class="page" id="customers">
  <div class="panel">
-  <div class="panel-head"><div><h3>Customer management</h3><div class="sub">Live customer accounts from your database</div></div><button class="btn ghost small" onclick="refreshData()">Refresh</button></div>
-  <div class="toolbar"><div class="search"><input id="customerSearch" placeholder="Search name, phone or email…" oninput="renderCustomers()"></div></div>
-  <div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>CONTACT</th><th>ACCOUNT STATUS</th><th>ACTIONS</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+  <div class="panel-head"><div><h3>Customer management</h3><div class="sub">Live customer accounts</div></div></div>
+  <div class="toolbar">
+   <div class="search"><input id="customerSearch" placeholder="Search name, phone or email…" oninput="renderCustomers()"></div>
+   <select id="customerFilter" onchange="renderCustomers()">
+    <option value="ALL">All customers</option>
+    <option value="active">Active</option>
+    <option value="suspended">Suspended</option>
+    <option value="pending">Pending</option>
+   </select>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>CUSTOMER</th><th>CONTACT</th><th>ACCOUNT STATUS</th><th>ACTIONS</th></tr></thead>
+    <tbody id="customerRows"></tbody>
+   </table>
+  </div>
  </div>
 </section>
 
 <section class="page" id="riders">
  <div class="panel">
-  <div class="panel-head"><div><h3>Rider management</h3><div class="sub">Live rider accounts from your database</div></div><button class="btn ghost small" onclick="refreshData()">Refresh</button></div>
-  <div class="toolbar"><div class="search"><input id="riderSearch" placeholder="Search rider, phone or email…" oninput="renderRiders()"></div></div>
-  <div class="table-wrap"><table><thead><tr><th>RIDER</th><th>CONTACT</th><th>ACCOUNT STATUS</th><th>ACTIONS</th></tr></thead><tbody id="riderRows"></tbody></table></div>
-  <div class="notice">Account status is not the same as live GPS availability. Rider online/offline status is not currently provided by the API.</div>
+  <div class="panel-head"><div><h3>Rider management</h3><div class="sub">Live rider accounts and account status</div></div></div>
+  <div class="toolbar">
+   <div class="search"><input id="riderSearch" placeholder="Search rider, phone or email…" oninput="renderRiders()"></div>
+   <select id="riderFilter" onchange="renderRiders()">
+    <option value="ALL">All riders</option>
+    <option value="active">Active accounts</option>
+    <option value="suspended">Suspended accounts</option>
+    <option value="pending">Pending accounts</option>
+   </select>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>RIDER</th><th>CONTACT</th><th>ACCOUNT STATUS</th><th>ACTIONS</th></tr></thead>
+    <tbody id="riderRows"></tbody>
+   </table>
+  </div>
+  <div class="notice">Rider online/offline availability is not currently provided by the API. These statuses show account status, not GPS or working availability.</div>
  </div>
 </section>
 
 <section class="page" id="deliveries">
  <div class="panel">
-  <div class="panel-head"><div><h3>Delivery management</h3><div class="sub">Live delivery records and permitted status updates</div></div><button class="btn ghost small" onclick="refreshData()">Refresh</button></div>
-  <div class="toolbar"><div class="search"><input id="deliverySearch" placeholder="Search delivery ID, customer or route…" oninput="renderDeliveries()"></div></div>
-  <div class="table-wrap"><table><thead><tr><th>DELIVERY</th><th>CUSTOMER / RIDER</th><th>ROUTE</th><th>FARE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="deliveryRows"></tbody></table></div>
-  <div class="notice">The API allows administrators to update assigned deliveries through picked up, in transit and delivered. Assignment, cancellation and offer approval are not available as admin actions.</div>
+  <div class="panel-head"><div><h3>Delivery management</h3><div class="sub">Live delivery records and supported status updates</div></div></div>
+  <div class="toolbar">
+   <div class="search"><input id="deliverySearch" placeholder="Search delivery ID, customer or route…" oninput="renderDeliveries()"></div>
+   <select id="deliveryFilter" onchange="renderDeliveries()">
+    <option value="ALL">All statuses</option>
+    <option value="open">Open</option>
+    <option value="assigned">Assigned</option>
+    <option value="picked_up">Picked up</option>
+    <option value="in_transit">In transit</option>
+    <option value="delivered">Delivered</option>
+   </select>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>DELIVERY</th><th>CUSTOMER / RIDER</th><th>ROUTE</th><th>FARE</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+    <tbody id="deliveryRows"></tbody>
+   </table>
+  </div>
+  <div class="notice">Rider counter-offers remain subject to the customer's decision. The existing API does not allow administrators to approve or reject them.</div>
  </div>
+
  <div class="panel" style="margin-top:15px">
-  <div class="panel-head"><div><h3>Rider counter-offers</h3><div class="sub">Offers awaiting customer decisions</div></div></div>
-  <div class="table-wrap"><table><thead><tr><th>DELIVERY</th><th>RIDER</th><th>OFFERED FARE</th><th>OFFER STATUS</th></tr></thead><tbody id="offerRows"></tbody></table></div>
-  <div class="notice">Customers must accept or reject their own rider counter-offers in the customer app.</div>
+  <div class="panel-head"><div><h3>Rider counter-offers</h3><div class="sub">Offers waiting for customer decisions</div></div></div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>DELIVERY</th><th>RIDER</th><th>OFFERED FARE</th><th>STATUS</th></tr></thead>
+    <tbody id="offerRows"></tbody>
+   </table>
+  </div>
  </div>
 </section>
 
 <section class="page" id="commissions">
  <div class="grid" style="margin-top:0">
-  <div class="commission-card"><small>TOTAL COMMISSION GENERATED</small><strong id="commissionTotal">R0.00</strong><p>Commission recorded by the server for completed deliveries.</p></div>
-  <div class="panel"><h3>Server commission setting</h3><div class="sub">Read from your backend configuration</div><strong style="font-size:30px;display:block;margin-top:12px" id="commissionRate">15%</strong><div class="muted">To change this rate, the server configuration must be updated.</div></div>
+  <div class="commission-card">
+   <small>TOTAL COMMISSION GENERATED</small>
+   <strong id="commissionTotal">R0.00</strong>
+   <p>Recorded commission from completed deliveries.</p>
+  </div>
+  <div class="panel">
+   <h3>Commission settings</h3>
+   <div class="sub">Current server commission percentage</div>
+   <strong id="commissionRate" style="display:block;font-size:30px;margin-top:12px">15%</strong>
+   <div class="notice">The commission rate is controlled by your server configuration. It cannot be changed from this dashboard.</div>
+  </div>
  </div>
  <div class="stats">
-  <div class="stat"><small>GROSS DELIVERY FARES</small><b id="grossTotal">R0.00</b><em>Recorded commissionable fares</em></div>
+  <div class="stat"><small>GROSS DELIVERY VALUE</small><b id="grossTotal">R0.00</b><em>Recorded completed fares</em></div>
   <div class="stat"><small>RIDER EARNINGS</small><b id="riderTotal">R0.00</b><em>Recorded rider share</em></div>
   <div class="stat"><small>COMMISSION RATE</small><b id="rateMetric">15%</b><em>Server setting</em></div>
-  <div class="stat"><small>COMPLETED JOBS</small><b id="paidJobs">0</b><em>Delivered jobs with commission records</em></div>
+  <div class="stat"><small>COMPLETED JOBS</small><b id="paidJobs">0</b><em>Delivered jobs</em></div>
  </div>
- <div class="panel" style="margin-top:15px"><div class="panel-head"><div><h3>Commission ledger</h3><div class="sub">Completed delivery commission entries</div></div></div><div class="table-wrap"><table><thead><tr><th>DELIVERY</th><th>RIDER</th><th>GROSS FARE</th><th>COMMISSION</th><th>RIDER SHARE</th></tr></thead><tbody id="commissionRows"></tbody></table></div></div>
- <div class="notice">These totals come from the commissions table. They represent recorded commission entries, not confirmation that a rider payout has been made.</div>
+ <div class="notice">These figures come from the commissions table through your existing report API. Individual commission ledger entries are not currently exposed by the API.</div>
 </section>
+
+<section class="page" id="settings">
+ <div class="panel">
+  <div class="panel-head"><div><h3>Platform settings</h3><div class="sub">Connected system information</div></div></div>
+  <p><b>Business:</b> Sifikile Fleet & Management</p>
+  <p><b>API connection:</b> <span class="pill green">Configured</span></p>
+  <p><b>Administrator:</b> <span id="settingsAdmin"></span></p>
+  <p><b>Account role:</b> <span class="pill blue">admin</span></p>
+  <p><b>Commission rate:</b> <span id="settingsRate">15%</span></p>
+  <div class="notice">Account creation, account deletion, rider assignment, cancellation and commission changes require additional secure server-side API functions. They are not enabled here.</div>
+  <button class="btn dark" style="margin-top:14px" onclick="refreshData()">Refresh live data</button>
+ </div>
+</section>
+
 </main>
 </div>
 
-<nav class="mobilebar hidden" id="mobileNav">
+<nav class="mobilebar hidden" id="mobilebar">
  <button class="active" data-page="overview"><span>⌂</span>Home</button>
  <button data-page="customers"><span>♙</span>Customers</button>
  <button data-page="riders"><span>🏍</span>Riders</button>
  <button data-page="deliveries"><span>▤</span>Jobs</button>
  <button data-page="commissions"><span>R</span>Money</button>
 </nav>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -212,7 +329,8 @@ const titles={
  customers:'Customer management',
  riders:'Rider management',
  deliveries:'Delivery management',
- commissions:'Commissions & payouts'
+ commissions:'Commissions & payouts',
+ settings:'Platform settings'
 };
 
 let csrfToken='';
@@ -222,160 +340,184 @@ let deliveries=[];
 let offers=[];
 let report={deliveries:{},financials:{},commission_percent:15};
 
-function money(value){
- return 'R'+Number(value||0).toFixed(2);
+function money(v){
+ return 'R'+Number(v||0).toFixed(2);
 }
 
-function esc(value){
- return String(value??'').replace(/[&<>"']/g,c=>({
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
 function toast(message){
- const el=document.getElementById('toast');
- el.textContent=message;
- el.style.display='block';
+ const t=document.getElementById('toast');
+ t.textContent=message;
+ t.style.display='block';
  clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.style.display='none',3000);
+ window.toastTimer=setTimeout(()=>t.style.display='none',2800);
 }
 
-async function apiGet(action){
+async function api(action,options={}){
+ const method=options.method||'GET';
+ const headers={'Accept':'application/json'};
+
+ if(options.data){
+  headers['Content-Type']='application/json';
+ }
+
+ if(method==='POST' && !['login','logout'].includes(action)){
+  if(!csrfToken){
+   await getCsrf();
+  }
+  headers['X-CSRF-Token']=csrfToken;
+ }
+
  const response=await fetch(API_URL+'?action='+encodeURIComponent(action),{
-  method:'GET',
+  method,
   credentials:'include',
-  headers:{'Accept':'application/json'}
+  headers,
+  body:options.data?JSON.stringify(options.data):undefined
  });
- const data=await response.json();
- if(!response.ok) throw new Error(data.error||'Request failed.');
- return data;
+
+ let result={};
+ try{
+  result=await response.json();
+ }catch(e){
+  throw new Error('The server returned an invalid response.');
+ }
+
+ if(!response.ok){
+  if(response.status===401){
+   showLogin();
+  }
+  throw new Error(result.error||'Request failed.');
+ }
+
+ return result;
 }
 
-async function apiPost(action,payload={}){
- const response=await fetch(API_URL+'?action='+encodeURIComponent(action),{
-  method:'POST',
-  credentials:'include',
-  headers:{
-   'Content-Type':'application/json',
-   'Accept':'application/json',
-   'X-CSRF-Token':csrfToken
-  },
-  body:JSON.stringify(payload)
- });
- const data=await response.json();
- if(!response.ok) throw new Error(data.error||'Request failed.');
- return data;
+async function getCsrf(){
+ const result=await api('csrf');
+ csrfToken=result.csrf||'';
 }
 
-function showLogin(message=''){
- document.getElementById('loginScreen').classList.remove('hidden');
+function showLogin(){
+ currentUser=null;
+ csrfToken='';
  document.getElementById('adminApp').classList.add('hidden');
- document.getElementById('mobileNav').classList.add('hidden');
- document.getElementById('loginError').textContent=message;
+ document.getElementById('mobilebar').classList.add('hidden');
+ document.getElementById('loginScreen').classList.remove('hidden');
 }
 
-function showApp(){
+function showDashboard(){
  document.getElementById('loginScreen').classList.add('hidden');
  document.getElementById('adminApp').classList.remove('hidden');
- document.getElementById('mobileNav').classList.remove('hidden');
- document.getElementById('adminName').textContent=currentUser.name||'Administrator';
+ document.getElementById('mobilebar').classList.remove('hidden');
+ document.getElementById('adminName').textContent=currentUser.name;
+ document.getElementById('settingsAdmin').textContent=currentUser.email;
 }
 
-async function login(event){
- event.preventDefault();
+document.getElementById('loginForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+
  const button=document.getElementById('loginButton');
  const error=document.getElementById('loginError');
+ error.style.display='none';
  button.disabled=true;
  button.textContent='Signing in…';
- error.textContent='';
 
  try{
-  const result=await apiPost('login',{
-   email:document.getElementById('loginEmail').value.trim(),
-   password:document.getElementById('loginPassword').value
+  const result=await api('login',{
+   method:'POST',
+   data:{
+    email:document.getElementById('loginEmail').value.trim(),
+    password:document.getElementById('loginPassword').value
+   }
   });
 
   if(!result.user||result.user.role!=='admin'){
-   await fetch(API_URL+'?action=logout',{method:'POST',credentials:'include'});
+   await api('logout',{method:'POST'});
    throw new Error('This account does not have administrator access.');
   }
 
   currentUser=result.user;
   csrfToken=result.csrf||'';
   document.getElementById('loginPassword').value='';
-  showApp();
+  showDashboard();
   await refreshData();
- }catch(error){
-  error.textContent=error.message;
-  showLogin(error.message);
+
+ }catch(err){
+  error.textContent=err.message;
+  error.style.display='block';
  }finally{
   button.disabled=false;
   button.textContent='Sign in securely';
  }
+});
+
+async function logout(){
+ try{
+  await api('logout',{method:'POST'});
+ }catch(e){}
+ showLogin();
+ toast('You have been logged out.');
 }
 
 async function checkSession(){
  try{
-  const result=await apiGet('me');
+  const result=await api('me');
   if(!result.user||result.user.role!=='admin'){
-   showLogin('Please sign in with an administrator account.');
+   showLogin();
    return;
   }
+
   currentUser=result.user;
   csrfToken=result.csrf||'';
-  showApp();
+  showDashboard();
   await refreshData();
- }catch(error){
-  showLogin('');
+
+ }catch(e){
+  showLogin();
  }
 }
 
-async function logout(){
- try{
-  await fetch(API_URL+'?action=logout',{
-   method:'POST',
-   credentials:'include'
-  });
- }catch(error){}
- currentUser=null;
- csrfToken='';
- users=[];
- deliveries=[];
- offers=[];
- showLogin('You have signed out.');
-}
-
 async function refreshData(){
+ const loading=document.getElementById('pageLoading');
+ loading.classList.remove('hidden');
+
  try{
   const results=await Promise.all([
-   apiGet('admin_users'),
-   apiGet('deliveries'),
-   apiGet('report'),
-   apiGet('offers')
+   api('admin_users'),
+   api('deliveries'),
+   api('offers'),
+   api('report')
   ]);
 
   users=results[0].users||[];
   deliveries=results[1].deliveries||[];
-  report=results[2]||report;
-  offers=results[3].offers||[];
+  offers=results[2].offers||[];
+  report=results[3]||report;
 
   render();
- }catch(error){
-  if(error.message.toLowerCase().includes('log in')){
-   showLogin('Your session has expired. Please sign in again.');
-  }else{
-   toast('Could not refresh data: '+error.message);
-  }
+  toast('Live data refreshed.');
+
+ }catch(e){
+  toast(e.message);
+ }finally{
+  loading.classList.add('hidden');
  }
 }
 
 function showPage(page){
- document.querySelectorAll('.page').forEach(el=>{
-  el.classList.toggle('active',el.id===page);
+ document.querySelectorAll('.page').forEach(x=>{
+  x.classList.toggle('active',x.id===page);
  });
- document.querySelectorAll('[data-page]').forEach(el=>{
-  el.classList.toggle('active',el.dataset.page===page);
+
+ document.querySelectorAll('[data-page]').forEach(x=>{
+  x.classList.toggle('active',x.dataset.page===page);
  });
+
  document.getElementById('pageTitle').textContent=titles[page];
  window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -384,74 +526,80 @@ document.querySelectorAll('[data-page]').forEach(button=>{
  button.addEventListener('click',()=>showPage(button.dataset.page));
 });
 
-function accountPill(status){
+function statusPill(status){
  const s=String(status||'unknown').toLowerCase();
  let cls='grey';
- if(s==='active')cls='green';
- if(s==='suspended')cls='red';
- if(s==='pending')cls='blue';
- return `<span class="pill ${cls}">${esc(s.toUpperCase())}</span>`;
+
+ if(['active','delivered','accepted','paid'].includes(s))cls='green';
+ if(['suspended','cancelled','failed','rejected'].includes(s))cls='red';
+ if(['assigned','picked_up','in_transit','pending_customer'].includes(s))cls='blue';
+ if(['open','pending','unpaid'].includes(s))cls='';
+
+ return `<span class="pill ${cls}">${esc(s.replaceAll('_',' ').toUpperCase())}</span>`;
 }
 
-function deliveryPill(status){
- const s=String(status||'unknown').toLowerCase();
- let cls='grey';
- if(s==='delivered')cls='green';
- if(s==='assigned'||s==='picked_up'||s==='in_transit')cls='blue';
- if(s==='open')cls='';
- return `<span class="pill ${cls}">${esc(s.replaceAll('_',' ').toUpperCase())}</span>`;
+function displayFare(delivery){
+ return Number(delivery.accepted_fare||delivery.customer_fare||0);
 }
 
 function render(){
  const customers=users.filter(u=>u.role==='customer');
  const riders=users.filter(u=>u.role==='rider');
- const activeRiders=riders.filter(u=>u.status==='active');
+
+ document.getElementById('customerMetric').textContent=customers.length;
+ document.getElementById('riderMetric').textContent=riders.length;
+
+ const active=deliveries.filter(d=>
+  ['open','assigned','picked_up','in_transit'].includes(d.status)
+ ).length;
+
+ document.getElementById('deliveryMetric').textContent=active;
+
  const financials=report.financials||{};
  const totals=report.deliveries||{};
 
- document.getElementById('customerMetric').textContent=customers.length;
- document.getElementById('riderMetric').textContent=activeRiders.length;
- document.getElementById('deliveryMetric').textContent=Number(totals.active||0);
  document.getElementById('commissionMetric').textContent=money(financials.commission);
-
  document.getElementById('commissionTotal').textContent=money(financials.commission);
  document.getElementById('grossTotal').textContent=money(financials.gross);
  document.getElementById('riderTotal').textContent=money(financials.rider_earnings);
- document.getElementById('commissionRate').textContent=Number(report.commission_percent||0)+'%';
- document.getElementById('rateMetric').textContent=Number(report.commission_percent||0)+'%';
  document.getElementById('paidJobs').textContent=Number(totals.completed||0);
 
- renderRecent();
- renderStatusBars();
+ const rate=Number(report.commission_percent||0);
+ document.getElementById('commissionRate').textContent=rate+'%';
+ document.getElementById('rateMetric').textContent=rate+'%';
+ document.getElementById('settingsRate').textContent=rate+'%';
+
  renderCustomers();
  renderRiders();
  renderDeliveries();
  renderOffers();
- renderCommissionLedger();
+ renderOverview();
 }
 
-function renderRecent(){
+function renderOverview(){
  const recent=deliveries.slice(0,5);
+
  document.getElementById('recentDeliveries').innerHTML=recent.length?
- `<div class="table-wrap"><table><thead><tr><th>DELIVERY</th><th>CUSTOMER</th><th>FARE</th><th>STATUS</th></tr></thead><tbody>
- ${recent.map(d=>`<tr>
+ `<div class="table-wrap"><table>
+ <thead><tr><th>DELIVERY</th><th>CUSTOMER</th><th>FARE</th><th>STATUS</th></tr></thead>
+ <tbody>${recent.map(d=>`
+ <tr>
  <td><b>#${esc(d.id)}</b></td>
  <td>${esc(d.customer_name||'Customer')}</td>
- <td>${money(d.accepted_fare??d.customer_fare)}</td>
- <td>${deliveryPill(d.status)}</td>
- </tr>`).join('')}
- </tbody></table></div>`:
- '<div class="empty">No deliveries found.</div>';
-}
+ <td>${money(displayFare(d))}</td>
+ <td>${statusPill(d.status)}</td>
+ </tr>`).join('')}</tbody></table></div>`:
+ '<div class="empty">No deliveries found in the database.</div>';
 
-function renderStatusBars(){
  const states=['open','assigned','picked_up','in_transit','delivered'];
  const total=deliveries.length;
- document.getElementById('statusBars').innerHTML=states.map(status=>{
-  const count=deliveries.filter(d=>d.status===status).length;
+
+ document.getElementById('statusBars').innerHTML=states.map(s=>{
+  const count=deliveries.filter(d=>d.status===s).length;
   const percent=total?count/total*100:0;
+
   return `<div class="bar-row">
-   <span>${status.replaceAll('_',' ')}</span>
+   <span>${s.replaceAll('_',' ')}</span>
    <div class="bar"><i style="width:${percent}%"></i></div>
    <b>${count}</b>
   </div>`;
@@ -460,126 +608,163 @@ function renderStatusBars(){
 
 function renderCustomers(){
  const query=(document.getElementById('customerSearch')?.value||'').toLowerCase();
- const rows=users.filter(u=>u.role==='customer'&&
-  [u.name,u.email,u.phone].join(' ').toLowerCase().includes(query));
+ const filter=document.getElementById('customerFilter')?.value||'ALL';
+
+ const rows=users.filter(u=>
+  u.role==='customer' &&
+  (filter==='ALL'||u.status===filter) &&
+  [u.name,u.email,u.phone].join(' ').toLowerCase().includes(query)
+ );
 
  document.getElementById('customerRows').innerHTML=rows.length?
- rows.map(u=>`<tr>
- <td><div class="person">${esc(u.name)}</div><div class="muted">ID: ${esc(u.id)}</div></td>
- <td>${esc(u.phone||'—')}<div class="muted">${esc(u.email)}</div></td>
- <td>${accountPill(u.status)}</td>
- <td><button class="btn ${u.status==='active'?'red':'green'} small" onclick="changeUserStatus(${Number(u.id)},'${u.status==='active'?'suspended':'active'}')">${u.status==='active'?'Suspend':'Activate'}</button></td>
+ rows.map(u=>`
+ <tr>
+  <td><div class="person">${esc(u.name)}</div><div class="muted">Account #${esc(u.id)}</div></td>
+  <td>${esc(u.phone||'—')}<div class="muted">${esc(u.email)}</div></td>
+  <td>${statusPill(u.status)}</td>
+  <td><div class="actions">${userAction(u)}</div></td>
  </tr>`).join(''):
- '<tr><td colspan="4"><div class="empty">No customer accounts found.</div></td></tr>';
+ '<tr><td colspan="4"><div class="empty">No matching customers.</div></td></tr>';
 }
 
 function renderRiders(){
  const query=(document.getElementById('riderSearch')?.value||'').toLowerCase();
- const rows=users.filter(u=>u.role==='rider'&&
-  [u.name,u.email,u.phone].join(' ').toLowerCase().includes(query));
+ const filter=document.getElementById('riderFilter')?.value||'ALL';
+
+ const rows=users.filter(u=>
+  u.role==='rider' &&
+  (filter==='ALL'||u.status===filter) &&
+  [u.name,u.email,u.phone].join(' ').toLowerCase().includes(query)
+ );
 
  document.getElementById('riderRows').innerHTML=rows.length?
- rows.map(u=>`<tr>
- <td><div class="person">${esc(u.name)}</div><div class="muted">ID: ${esc(u.id)}</div></td>
- <td>${esc(u.phone||'—')}<div class="muted">${esc(u.email)}</div></td>
- <td>${accountPill(u.status)}</td>
- <td><button class="btn ${u.status==='active'?'red':'green'} small" onclick="changeUserStatus(${Number(u.id)},'${u.status==='active'?'suspended':'active'}')">${u.status==='active'?'Suspend':'Activate'}</button></td>
+ rows.map(u=>`
+ <tr>
+  <td><div class="person">${esc(u.name)}</div><div class="muted">Account #${esc(u.id)}</div></td>
+  <td>${esc(u.phone||'—')}<div class="muted">${esc(u.email)}</div></td>
+  <td>${statusPill(u.status)}</td>
+  <td><div class="actions">${userAction(u)}</div></td>
  </tr>`).join(''):
- '<tr><td colspan="4"><div class="empty">No rider accounts found.</div></td></tr>';
+ '<tr><td colspan="4"><div class="empty">No matching riders.</div></td></tr>';
 }
 
-function nextDeliveryAction(d){
- const actions={
-  assigned:{status:'picked_up',label:'Mark picked up'},
-  picked_up:{status:'in_transit',label:'Mark in transit'},
-  in_transit:{status:'delivered',label:'Mark delivered'}
- };
- return actions[d.status]||null;
+function userAction(u){
+ if(u.status==='active'){
+  return `<button class="btn red small" onclick="changeUserStatus(${Number(u.id)},'suspended')">Suspend</button>`;
+ }
+
+ if(u.status==='suspended'){
+  return `<button class="btn green small" onclick="changeUserStatus(${Number(u.id)},'active')">Reactivate</button>`;
+ }
+
+ if(u.status==='pending'){
+  return `<button class="btn green small" onclick="changeUserStatus(${Number(u.id)},'active')">Approve account</button>`;
+ }
+
+ return '—';
+}
+
+async function changeUserStatus(id,status){
+ const message=status==='suspended'?
+ 'Suspend this account?':
+ 'Activate this account?';
+
+ if(!confirm(message))return;
+
+ try{
+  await api('user_status',{
+   method:'POST',
+   data:{user_id:id,status}
+  });
+
+  const user=users.find(u=>Number(u.id)===id);
+  if(user)user.status=status;
+
+  render();
+  toast('Account status updated.');
+
+ }catch(e){
+  toast(e.message);
+ }
 }
 
 function renderDeliveries(){
  const query=(document.getElementById('deliverySearch')?.value||'').toLowerCase();
+ const filter=document.getElementById('deliveryFilter')?.value||'ALL';
+
  const rows=deliveries.filter(d=>
-  [d.id,d.customer_name,d.rider_name,d.pickup_address,d.dropoff_address]
-  .join(' ').toLowerCase().includes(query)
+  (filter==='ALL'||d.status===filter) &&
+  [
+   d.id,d.customer_name,d.rider_name,
+   d.pickup_address,d.dropoff_address
+  ].join(' ').toLowerCase().includes(query)
  );
 
  document.getElementById('deliveryRows').innerHTML=rows.length?
  rows.map(d=>{
-  const action=nextDeliveryAction(d);
-  const fare=d.accepted_fare??d.customer_fare;
+  const status=d.status;
+  let action='';
+
+  if(status==='assigned'){
+   action=`<button class="btn ghost small" onclick="updateDelivery(${Number(d.id)},'picked_up')">Mark picked up</button>`;
+  }else if(status==='picked_up'){
+   action=`<button class="btn ghost small" onclick="updateDelivery(${Number(d.id)},'in_transit')">In transit</button>`;
+  }else if(status==='in_transit'){
+   action=`<button class="btn green small" onclick="updateDelivery(${Number(d.id)},'delivered')">Mark delivered</button>`;
+  }else if(status==='open'){
+   action='<span class="muted">Waiting for rider</span>';
+  }else{
+   action='<span class="muted">No action available</span>';
+  }
+
   return `<tr>
-   <td><b>#${esc(d.id)}</b><div class="muted">${esc(d.urgency||'')}</div></td>
+   <td><b>#${esc(d.id)}</b><div class="muted">${esc(d.urgency||'standard')}</div></td>
    <td>${esc(d.customer_name||'—')}<div class="muted">Rider: ${esc(d.rider_name||'Unassigned')}</div></td>
    <td>${esc(d.pickup_address||'—')}<div class="muted">→ ${esc(d.dropoff_address||'—')}</div></td>
-   <td><b>${money(fare)}</b><div class="muted">${esc(d.payment_method||'')}</div></td>
-   <td>${deliveryPill(d.status)}</td>
-   <td>${action?
-    `<button class="btn ${action.status==='delivered'?'green':'ghost'} small" onclick="updateDelivery(${Number(d.id)},'${action.status}')">${action.label}</button>`:
-    '<span class="muted">No admin action</span>'}
-   </td>
+   <td><b>${money(displayFare(d))}</b><div class="muted">${esc(d.payment_method||'')}</div></td>
+   <td>${statusPill(status)}</td>
+   <td><div class="actions">${action}</div></td>
   </tr>`;
  }).join(''):
- '<tr><td colspan="6"><div class="empty">No delivery records found.</div></td></tr>';
+ '<tr><td colspan="6"><div class="empty">No matching deliveries.</div></td></tr>';
 }
 
 function renderOffers(){
  const rows=offers.slice(0,100);
+
  document.getElementById('offerRows').innerHTML=rows.length?
- rows.map(o=>`<tr>
- <td>#${esc(o.delivery_id)}</td>
- <td>${esc(o.rider_name||'Rider')}</td>
- <td>${money(o.offered_fare)}</td>
- <td>${accountPill(o.status)}</td>
+ rows.map(o=>`
+ <tr>
+  <td>#${esc(o.delivery_id)}</td>
+  <td>${esc(o.rider_name||('Rider #'+o.rider_id))}</td>
+  <td>${money(o.offered_fare)}</td>
+  <td>${statusPill(o.status)}</td>
  </tr>`).join(''):
- '<tr><td colspan="4"><div class="empty">No rider counter-offers found.</div></td></tr>';
-}
-
-function renderCommissionLedger(){
- const completed=deliveries.filter(d=>d.status==='delivered');
- const pct=Number(report.commission_percent||0);
- document.getElementById('commissionRows').innerHTML=completed.length?
- completed.map(d=>{
-  const gross=Number(d.accepted_fare??d.customer_fare??0);
-  const commission=gross*pct/100;
-  return `<tr>
-   <td>#${esc(d.id)}</td>
-   <td>${esc(d.rider_name||'—')}</td>
-   <td>${money(gross)}</td>
-   <td>${money(commission)}</td>
-   <td>${money(gross-commission)}</td>
-  </tr>`;
- }).join(''):
- '<tr><td colspan="5"><div class="empty">No completed deliveries found.</div></td></tr>';
-}
-
-async function changeUserStatus(id,status){
- if(!confirm('Are you sure you want to '+(status==='suspended'?'suspend':'activate')+' this account?'))return;
- try{
-  await apiPost('user_status',{user_id:id,status});
-  toast('Account status updated.');
-  await refreshData();
- }catch(error){
-  toast(error.message);
- }
+ '<tr><td colspan="4"><div class="empty">No rider offers found.</div></td></tr>';
 }
 
 async function updateDelivery(id,status){
- const label=status.replaceAll('_',' ');
- if(!confirm('Update delivery #'+id+' to '+label+'?'))return;
+ const labels={
+  picked_up:'mark this delivery as picked up',
+  in_transit:'mark this delivery as in transit',
+  delivered:'mark this delivery as delivered'
+ };
+
+ if(!confirm('Are you sure you want to '+labels[status]+'?'))return;
+
  try{
-  await apiPost('delivery_status',{delivery_id:id,status});
+  await api('delivery_status',{
+   method:'POST',
+   data:{delivery_id:id,status}
+  });
+
   toast('Delivery status updated.');
   await refreshData();
- }catch(error){
-  toast(error.message);
+
+ }catch(e){
+  toast(e.message);
  }
 }
-
-document.getElementById('loginForm').addEventListener('submit',login);
-document.getElementById('customerSearch').addEventListener('input',renderCustomers);
-document.getElementById('riderSearch').addEventListener('input',renderRiders);
-document.getElementById('deliverySearch').addEventListener('input',renderDeliveries);
 
 checkSession();
 </script>
