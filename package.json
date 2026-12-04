@@ -1,10 +1,11 @@
+
 {
   "name": "mzansigo-admin-android",
   "version": "1.0.0",
   "private": true,
   "description": "MzansiGo Admin Android App",
   "scripts": {
-    "build": "cap sync android"
+    "build": "mkdir -p www && cp index.html www/index.html && cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",
