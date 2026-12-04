@@ -1,1 +1,0 @@
-# sifikile-admin-android-app
