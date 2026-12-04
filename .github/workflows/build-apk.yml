@@ -1,3 +1,4 @@
+
 name: Build MzansiGo Admin APK
 
 on:
@@ -12,31 +13,31 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
         with:
           node-version: 20
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - name: Set up Java
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
 
-      - name: Install Capacitor Android
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build web app and sync Android
+        run: npm run build
+
+      - name: Generate Android project
         run: npx cap add android
 
-      - name: Build web app
-        run: npx cap sync android
-
       - name: Build APK
+        working-directory: android
         run: |
-          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
