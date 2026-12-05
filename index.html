@@ -8,13 +8,59 @@
 
 <style>
 :root{--navy:#061f38;--navy2:#0d365b;--orange:#ff8500;--paper:#f3f6fa;--ink:#10243a;--muted:#718096;--line:#dce4ed;--green:#168653;--red:#bd3d36}
+
 *{box-sizing:border-box}
-body{margin:0;background:#e8edf3;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
+
+html{
+ min-height:100%;
+ height:auto;
+ overflow-y:auto;
+}
+
+body{
+ margin:0;
+ min-height:100vh;
+ height:auto;
+ overflow-x:hidden;
+ overflow-y:auto;
+ background:#e8edf3;
+ color:var(--ink);
+ font-family:Inter,system-ui,Arial,sans-serif;
+}
+
 button,input{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
-.app{max-width:1320px;min-height:100vh;margin:auto;background:var(--paper);display:grid;grid-template-columns:245px 1fr}
-.sidebar{background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;gap:25px}
+
+.app{
+ max-width:1320px;
+ min-height:100vh;
+ height:auto;
+ margin:auto;
+ background:var(--paper);
+ display:grid;
+ grid-template-columns:245px 1fr;
+ align-items:start;
+}
+
+.main{
+ padding:25px 30px 100px;
+ min-width:0;
+ min-height:100vh;
+ height:auto;
+ overflow:visible;
+}
+
+.page{
+ display:none;
+ width:100%;
+ min-width:0;
+ padding-bottom:25px;
+}
+
+.page.active{
+ display:block;
+}.sidebar{background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;gap:25px}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 8px}
 .logo{width:43px;height:43px;border-radius:14px;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-size:25px;font-weight:950}
 .brand strong{display:block;font-size:15px;letter-spacing:.7px}
