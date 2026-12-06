@@ -7,6 +7,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,11 +32,23 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install icon tools
+        run: npm install --no-save @capacitor/assets
+
       - name: Build web app
         run: npm run build
 
+      - name: Prepare custom app icon
+        run: |
+          mkdir -p assets
+          cp admin-icon.png assets/icon.png
+
       - name: Generate Android project
         run: npx cap add android
+
+      - name: Generate custom Android icons
+        run: |
+          npx @capacitor/assets generate --android --iconBackgroundColor '#061f38' --iconBackgroundColorDark '#061f38'
 
       - name: Sync Android project
         run: npx cap sync android
