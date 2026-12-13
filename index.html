@@ -901,12 +901,20 @@ async function updateDelivery(id,status){
 
 checkSession();
 
-async function testWeeklyPayments() {
-    try {
-        const result = await api('admin_weekly_payments');
-        alert(JSON.stringify(result, null, 2));
-    } catch (error) {
-        alert('Weekly payment test failed: ' + error.message);
+async function testWeeklyPayments(){
+    const output = document.getElementById('weeklyTestResult');
+    output.textContent = 'Testing weekly payments...';
+
+    try{
+        const result = await api(
+            'admin_weekly_payments?week_start=2026-12-07',
+            null,
+            'GET'
+        );
+
+        output.textContent = JSON.stringify(result,null,2);
+    }catch(e){
+        output.textContent = 'Test failed: '+e.message;
     }
 }
  
