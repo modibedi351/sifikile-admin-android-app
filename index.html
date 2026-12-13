@@ -491,8 +491,15 @@ function toast(message){
  window.toastTimer=setTimeout(()=>t.style.display='none',2800);
 }
 
+
 async function api(action,options={}){
  const method=options.method||'GET';
+ const params=options.params||{};
+ const query=new URLSearchParams({
+  action,
+  ...params
+ });
+
  const headers={'Accept':'application/json'};
 
  if(options.data){
@@ -506,7 +513,7 @@ async function api(action,options={}){
   headers['X-CSRF-Token']=csrfToken;
  }
 
- const response=await fetch(API_URL+'?action='+encodeURIComponent(action),{
+ const response=await fetch(API_URL+'?'+query.toString(),{
   method,
   credentials:'include',
   headers,
@@ -902,22 +909,19 @@ async function updateDelivery(id,status){
 checkSession();
 
 async function testWeeklyPayments(){
-    const output = document.getElementById('weeklyTestResult');
-    output.textContent = 'Testing weekly payments...';
+ const output=document.getElementById('weeklyTestResult');
+ output.textContent='Testing...';
 
-    try{
-        const result = await api(
-            'admin_weekly_payments?week_start=2026-12-07',
-            null,
-            'GET'
-        );
+ try{
+  const result=await api('admin_weekly_payments',{
+   params:{week_start:'2026-12-07'}
+  });
 
-        output.textContent = JSON.stringify(result,null,2);
-    }catch(e){
-        output.textContent = 'Test failed: '+e.message;
-    }
-}
- 
+  output.textContent=JSON.stringify(result,null,2);
+ }catch(e){
+  output.textContent='Test failed: '+e.message;
+ }
+} 
 </script>
 </body>
 </html>
