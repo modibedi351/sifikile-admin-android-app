@@ -900,6 +900,16 @@ async function updateDelivery(id,status){
 }
 
 checkSession();
+
+async function testWeeklyPayments() {
+    try {
+        const result = await api('admin_weekly_payments');
+        alert(JSON.stringify(result, null, 2));
+    } catch (error) {
+        alert('Weekly payment test failed: ' + error.message);
+    }
+}
+ 
 </script>
 </body>
 </html>
