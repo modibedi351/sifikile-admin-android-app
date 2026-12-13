@@ -513,7 +513,7 @@ async function api(action,options={}){
   headers['X-CSRF-Token']=csrfToken;
  }
 
- const response=await fetch(API_URL+'?'+query.toString(),{
+ console.log('Weekly payment request URL:',API_URL+'?'+query.toString());
   method,
   credentials:'include',
   headers,
