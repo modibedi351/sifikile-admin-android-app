@@ -285,20 +285,77 @@ tr:last-child td{border-bottom:0}
 </section>
 
 <section class="page" id="commissions">
- <div class="panel" style="margin-bottom:15px">
+
+<div class="panel" style="margin-bottom:15px">
   <div class="panel-head">
-   <div>
-    <h3>Test Payable Deliveries</h3>
-    <div class="sub">Check completed deliveries available for rider payment.</div>
-   </div>
-   <button class="btn" id="testWeeklyButton" onclick="testWeeklyPayments()">Test Payable Deliveries</button>
+    <div>
+      <h3>Rider weekly payments</h3>
+      <div class="sub">Select completed deliveries to include in a rider payment.</div>
+    </div>
+    <button class="btn ghost small" type="button" onclick="loadPayableDeliveries()">Refresh deliveries</button>
   </div>
+
+  <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0">
+    <div class="field">
+      <label for="payoutRider">Select rider</label>
+      <select id="payoutRider" onchange="loadPayableDeliveries()" style="width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#f9fbfd;font-size:11px">
+        <option value="">Loading riders…</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="payoutWeekStart">Payment week starting (Monday)</label>
+      <input id="payoutWeekStart" type="date">
+    </div>
+
+    <div class="field">
+      <label for="payoutDate">Actual payment date</label>
+      <input id="payoutDate" type="date">
+    </div>
+
+    <div class="field">
+      <label for="payoutReference">Payment reference</label>
+      <input id="payoutReference" type="text" placeholder="Bank reference or transaction ID">
+    </div>
+  </div>
+
   <div class="field">
-   <label for="testRiderId">Rider ID to test</label>
-   <input id="testRiderId" type="number" min="1" value="4">
+    <label for="payoutNotes">Payment notes (optional)</label>
+    <input id="payoutNotes" type="text" placeholder="Additional payment information">
   </div>
-  <pre id="weeklyTestResult">Click "Test Payable Deliveries" to check the server.</pre>
- </div>
+
+  <div class="panel-head" style="margin-top:20px">
+    <div>
+      <h3>Unpaid completed deliveries</h3>
+      <div class="sub">Tick the deliveries you are paying for.</div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost small" type="button" onclick="selectAllPayable(true)">Select all</button>
+      <button class="btn ghost small" type="button" onclick="selectAllPayable(false)">Clear selection</button>
+    </div>
+  </div>
+
+  <div id="payableDeliveryList">
+    <div class="empty">Select a rider to load payable deliveries.</div>
+  </div>
+
+  <div style="background:#f3f6fa;border-radius:12px;padding:15px;margin-top:15px">
+    <div class="sub">Selected deliveries</div>
+    <strong id="selectedDeliveryCount" style="font-size:22px">0</strong>
+    <div class="sub" style="margin-top:10px">Selected rider earnings</div>
+    <strong id="selectedPayoutTotal" style="font-size:27px;color:var(--green)">R0.00</strong>
+  </div>
+
+  <button class="btn" id="recordPayoutButton" type="button" onclick="recordRiderPayment()" style="width:100%;margin-top:15px" disabled>
+    Record payment and archive selected deliveries
+  </button>
+
+  <div class="notice">
+    Only selected deliveries will be archived. Their original delivery and commission records will remain in the database. The server calculates the final payment amount.
+  </div>
+
+  <pre id="payoutResult" style="white-space:pre-wrap;font-size:11px;overflow-wrap:anywhere;margin-top:12px"></pre>
+</div>
 
  <div class="grid" style="margin-top:0">
   <div class="commission-card">
@@ -366,6 +423,7 @@ let currentUser=null;
 let users=[];
 let deliveries=[];
 let offers=[];
+let payableDeliveries=[];
 let report={deliveries:{},financials:{},commission_percent:15};
 let toastTimer=null;
 
@@ -628,7 +686,8 @@ function render(){
  renderRiders();
  renderDeliveries();
  renderOffers();
- renderOverview();
+renderOverview();
+renderPayoutRiders();
 }
 
 function renderOverview(){
@@ -871,6 +930,263 @@ async function testWeeklyPayments(){
   button.textContent='Test Payable Deliveries';
  }
 }
+
+function localDateValue(date){
+ return [
+  date.getFullYear(),
+  String(date.getMonth()+1).padStart(2,'0'),
+  String(date.getDate()).padStart(2,'0')
+ ].join('-');
+}
+
+function setPayoutDates(){
+ const today=new Date();
+ const monday=new Date(today);
+ const day=today.getDay();
+ monday.setDate(today.getDate()-(day===0?6:day-1));
+
+ document.getElementById('payoutWeekStart').value=localDateValue(monday);
+ document.getElementById('payoutDate').value=localDateValue(today);
+}
+
+function renderPayoutRiders(){
+ const select=document.getElementById('payoutRider');
+ if(!select)return;
+
+ const previous=select.value;
+
+ const riders=users.filter(u=>
+  u.role==='rider' && u.status==='active'
+ );
+
+ select.innerHTML=
+  '<option value="">Select a rider</option>'+
+  riders.map(r=>
+   `<option value="${Number(r.id)}">${esc(r.name)} — Rider #${Number(r.id)}</option>`
+  ).join('');
+
+ if(riders.some(r=>String(r.id)===previous)){
+  select.value=previous;
+ }
+
+ if(!document.getElementById('payoutWeekStart').value){
+  setPayoutDates();
+ }
+}
+
+async function loadPayableDeliveries(){
+ const riderId=Number(document.getElementById('payoutRider').value);
+ const list=document.getElementById('payableDeliveryList');
+ const button=document.getElementById('recordPayoutButton');
+
+ payableDeliveries=[];
+ updatePayoutSummary();
+
+ if(!Number.isInteger(riderId)||riderId<1){
+  list.innerHTML='<div class="empty">Select a rider to load payable deliveries.</div>';
+  button.disabled=true;
+  return;
+ }
+
+ list.innerHTML='<div class="loading">Loading unpaid completed deliveries…</div>';
+ button.disabled=true;
+
+ try{
+  const result=await api('admin_payable_deliveries',{
+   params:{rider_id:String(riderId)}
+  });
+
+  payableDeliveries=Array.isArray(result.deliveries)
+   ?result.deliveries:[];
+  
+  renderPayableDeliveryList();
+
+ }catch(e){
+  payableDeliveries=[];
+  list.innerHTML='<div class="empty">Could not load deliveries: '+esc(e.message)+'</div>';
+  button.disabled=true;
+ }
+}
+
+function renderPayableDeliveryList(){
+ const list=document.getElementById('payableDeliveryList');
+
+ if(!payableDeliveries.length){
+  list.innerHTML='<div class="empty">No unpaid completed deliveries found for this rider.</div>';
+  updatePayoutSummary();
+  return;
+ }
+
+ list.innerHTML=`
+  <div class="table-wrap">
+   <table style="min-width:480px">
+    <thead>
+     <tr>
+      <th>SELECT</th>
+      <th>DELIVERY</th>
+      <th>COMPLETED DATE</th>
+      <th>RIDER EARNINGS</th>
+     </tr>
+    </thead>
+    <tbody>
+     ${payableDeliveries.map(d=>{
+      const date=d.completed_at
+       ?String(d.completed_at).substring(0,10)
+       :'Date not recorded';
+
+      return `
+       <tr>
+        <td>
+         <input
+          type="checkbox"
+          class="payable-checkbox"
+          value="${Number(d.delivery_id)}"
+          onchange="updatePayoutSummary()"
+          style="width:18px;height:18px"
+         >
+        </td>
+        <td><b>#${Number(d.delivery_id)}</b></td>
+        <td>${esc(date)}</td>
+        <td><b>${money(d.rider_amount)}</b></td>
+       </tr>
+      `;
+     }).join('')}
+    </tbody>
+   </table>
+  </div>
+ `;
+
+ updatePayoutSummary();
+}
+
+function selectedPayableIds(){
+ return Array.from(
+  document.querySelectorAll('.payable-checkbox:checked')
+ ).map(input=>Number(input.value));
+}
+
+function selectAllPayable(checked){
+ document.querySelectorAll('.payable-checkbox').forEach(input=>{
+  input.checked=checked;
+ });
+
+ updatePayoutSummary();
+}
+
+function updatePayoutSummary(){
+ const ids=selectedPayableIds();
+
+ const selected=payableDeliveries.filter(d=>
+  ids.includes(Number(d.delivery_id))
+ );
+
+ const total=selected.reduce((sum,d)=>
+  sum+Number(d.rider_amount||0),0
+ );
+
+ document.getElementById('selectedDeliveryCount').textContent=ids.length;
+ document.getElementById('selectedPayoutTotal').textContent=money(total);
+
+ document.getElementById('recordPayoutButton').disabled=ids.length===0;
+}
+
+async function recordRiderPayment(){
+ const riderId=Number(document.getElementById('payoutRider').value);
+ const ids=selectedPayableIds();
+ const weekStart=document.getElementById('payoutWeekStart').value;
+ const paymentDate=document.getElementById('payoutDate').value;
+ const reference=document.getElementById('payoutReference').value.trim();
+ const notes=document.getElementById('payoutNotes').value.trim();
+
+ if(!riderId||ids.length===0){
+  toast('Select a rider and at least one delivery.');
+  return;
+ }
+
+ if(!weekStart||!paymentDate){
+  toast('Enter the payment week and payment date.');
+  return;
+ }
+
+ const mondayCheck=new Date(weekStart+'T12:00:00');
+
+ if(mondayCheck.getDay()!==1){
+  toast('The payment week must start on a Monday.');
+  return;
+ }
+
+ if(!reference){
+  toast('Enter the payment reference.');
+  return;
+ }
+
+ const selected=payableDeliveries.filter(d=>
+  ids.includes(Number(d.delivery_id))
+ );
+
+ const displayTotal=selected.reduce((sum,d)=>
+  sum+Number(d.rider_amount||0),0
+ );
+
+ const confirmed=confirm(
+  'You are about to record a rider payment.\n\n'+
+  'Rider ID: '+riderId+'\n'+
+  'Selected deliveries: '+ids.length+'\n'+
+  'Displayed total: '+money(displayTotal)+'\n'+
+  'Payment reference: '+reference+'\n\n'+
+  'Continue?'
+ );
+
+ if(!confirmed)return;
+
+ const button=document.getElementById('recordPayoutButton');
+ const output=document.getElementById('payoutResult');
+
+ button.disabled=true;
+ button.textContent='Recording payment…';
+ output.textContent='Submitting payment securely…';
+
+ try{
+  const result=await api('admin_record_weekly_payment',{
+   method:'POST',
+   data:{
+    rider_id:riderId,
+    week_start:weekStart,
+    payment_date:paymentDate,
+    payment_reference:reference,
+    payment_notes:notes,
+    delivery_ids:ids
+   }
+  });
+
+  output.textContent=
+   'PAYMENT SUCCESSFUL\n\n'+
+   'Payment ID: '+result.payment_id+'\n'+
+   'Rider ID: '+result.rider_id+'\n'+
+   'Week: '+result.week_start+' to '+result.week_end+'\n'+
+   'Deliveries archived: '+result.delivery_count+'\n'+
+   'Payment amount: '+money(result.payment_amount)+'\n'+
+   'Status: '+result.payment_status;
+
+  toast('Payment recorded and deliveries archived.');
+
+  document.getElementById('payoutReference').value='';
+  document.getElementById('payoutNotes').value='';
+
+  await loadPayableDeliveries();
+  await refreshData();
+
+ }catch(e){
+  output.textContent='PAYMENT FAILED\n\n'+e.message;
+  toast(e.message);
+
+ }finally{
+  button.textContent='Record payment and archive selected deliveries';
+  updatePayoutSummary();
+ }
+}
+
+setPayoutDates();
 
 checkSession();
 </script>
