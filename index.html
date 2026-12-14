@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,59 +9,17 @@
 
 <style>
 :root{--navy:#061f38;--navy2:#0d365b;--orange:#ff8500;--paper:#f3f6fa;--ink:#10243a;--muted:#718096;--line:#dce4ed;--green:#168653;--red:#bd3d36}
-
 *{box-sizing:border-box}
-
-html{
- min-height:100%;
- height:auto;
- overflow-y:auto;
-}
-
-body{
- margin:0;
- min-height:100vh;
- height:auto;
- overflow-x:hidden;
- overflow-y:auto;
- background:#e8edf3;
- color:var(--ink);
- font-family:Inter,system-ui,Arial,sans-serif;
-}
-
+html{min-height:100%;height:auto;overflow-y:auto}
+body{margin:0;min-height:100vh;height:auto;overflow-x:hidden;overflow-y:auto;background:#e8edf3;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
-
-.app{
- max-width:1320px;
- min-height:100vh;
- height:auto;
- margin:auto;
- background:var(--paper);
- display:grid;
- grid-template-columns:245px 1fr;
- align-items:start;
-}
-
-.main{
- padding:25px 30px 100px;
- min-width:0;
- min-height:100vh;
- height:auto;
- overflow:visible;
-}
-
-.page{
- display:none;
- width:100%;
- min-width:0;
- padding-bottom:25px;
-}
-
-.page.active{
- display:block;
-}.sidebar{background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;gap:25px}
+.app{max-width:1320px;min-height:100vh;height:auto;margin:auto;background:var(--paper);display:grid;grid-template-columns:245px 1fr;align-items:start}
+.sidebar{background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;gap:25px}
+.main{padding:35px 30px 42px;min-width:0;min-height:100vh;height:auto;overflow:visible}
+.page{display:none;width:100%;min-width:0;padding-bottom:25px}
+.page.active{display:block}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 8px}
 .logo{width:43px;height:43px;border-radius:14px;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-size:25px;font-weight:950}
 .brand strong{display:block;font-size:15px;letter-spacing:.7px}
@@ -71,20 +30,11 @@ button{cursor:pointer;border:0}
 .nav button.active,.nav button:hover{background:#ffffff18;color:var(--orange)}
 .nav button span{display:inline-block;width:25px;font-size:17px}
 .side-bottom{margin-top:auto;border-top:1px solid #ffffff25;padding:17px 10px;color:#c7d3df;font-size:12px;line-height:1.6}
-.main{
- padding:35px 30px 42px;
- min-width:0;
- min-height:100vh;
- height:auto;
- overflow:visible;
-}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:23px}
 .eyebrow{font-size:10px;color:var(--muted);letter-spacing:1.6px;font-weight:850}
 .topbar h1{font-size:25px;margin:5px 0 0}
 .admin{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800}
 .avatar{width:39px;height:39px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-weight:950}
-.page{display:none}
-.page.active{display:block}
 .hero{background:linear-gradient(115deg,var(--navy),var(--navy2));border-radius:20px;color:white;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:15px}
 .hero h2{font-size:27px;line-height:1.12;margin:8px 0}
 .hero p{color:#d8e3ee;font-size:12px;max-width:540px;line-height:1.6}
@@ -145,90 +95,23 @@ tr:last-child td{border-bottom:0}
 .loading{text-align:center;padding:30px;color:var(--muted);font-size:12px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 17px;border-radius:11px;display:none;z-index:30;font-size:12px;max-width:90%;text-align:center}
 .mobilebar{display:none}
-
+#weeklyTestResult{white-space:pre-wrap;font-size:11px;overflow:auto;max-height:450px;background:#f7f9fc;padding:12px;border-radius:9px;overflow-wrap:anywhere}
 @media(max-width:900px){
-
- .app{
-  grid-template-columns:1fr;
- }
-
- .sidebar{
-  display:none;
- }
-
- .main{
-  padding:35px 13px calc(110px + env(safe-area-inset-bottom)) !important;
-  min-width:0;
-  min-height:100vh;
-  height:auto;
-  overflow:visible;
- }
-
- .topbar h1{
-  font-size:21px;
- }
-
- .hero{
-  padding:20px;
- }
-
- .hero h2{
-  font-size:23px;
- }
-
- .grid{
-  grid-template-columns:1fr;
- }
-
- .stats{
-  grid-template-columns:repeat(2,1fr);
- }
-
- .mobilebar{
-  display:flex;
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  background:var(--navy);
-  padding:8px 3px calc(8px + env(safe-area-inset-bottom));
-  justify-content:space-around;
-  z-index:10;
- }
-
- .mobilebar button{
-  background:transparent;
-  color:#e1eaf3;
-  font-size:9px;
-  display:grid;
-  gap:3px;
-  justify-items:center;
- }
-
- .mobilebar button span{
-  font-size:18px;
- }
-
- .mobilebar button.active{
-  color:var(--orange);
- }
+ .app{grid-template-columns:1fr}
+ .sidebar{display:none}
+ .main{padding:35px 13px calc(110px + env(safe-area-inset-bottom))!important;min-width:0;min-height:100vh;height:auto;overflow:visible}
+ .topbar h1{font-size:21px}
+ .hero{padding:20px}
+ .hero h2{font-size:23px}
+ .grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);padding:8px 3px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}
+ .mobilebar button{background:transparent;color:#e1eaf3;font-size:9px;display:grid;gap:3px;justify-items:center}
+ .mobilebar button span{font-size:18px}
+ .mobilebar button.active{color:var(--orange)}
 }
-
-@media(min-width:901px){
- .mobilebar{
-  display:none!important;
- }
-}
-
-@media(max-width:420px){
- .stats{
-  grid-template-columns:1fr 1fr;
- }
-
- .hero-art{
-  display:none;
- }
-}
+@media(min-width:901px){.mobilebar{display:none!important}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.hero-art{display:none}}
 </style>
 </head>
 
@@ -256,7 +139,6 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <div class="app hidden" id="adminApp">
-
 <aside class="sidebar">
  <div class="brand">
   <div class="logo">S</div>
@@ -305,14 +187,12 @@ tr:last-child td{border-bottom:0}
   </div>
   <div class="hero-art">📊</div>
  </div>
-
  <div class="stats">
   <div class="stat"><small>TOTAL CUSTOMERS</small><b id="customerMetric">0</b><em>Registered accounts</em></div>
   <div class="stat"><small>REGISTERED RIDERS</small><b id="riderMetric">0</b><em>Rider accounts</em></div>
   <div class="stat"><small>ACTIVE DELIVERIES</small><b id="deliveryMetric">0</b><em>Open or assigned jobs</em></div>
   <div class="stat"><small>COMMISSION EARNED</small><b id="commissionMetric">R0.00</b><em>Recorded commission</em></div>
  </div>
-
  <div class="grid">
   <div class="panel">
    <div class="panel-head">
@@ -393,7 +273,6 @@ tr:last-child td{border-bottom:0}
   </div>
   <div class="notice">Rider counter-offers remain subject to the customer's decision. The existing API does not allow administrators to approve or reject them.</div>
  </div>
-
  <div class="panel" style="margin-top:15px">
   <div class="panel-head"><div><h3>Rider counter-offers</h3><div class="sub">Offers waiting for customer decisions</div></div></div>
   <div class="table-wrap">
@@ -407,15 +286,20 @@ tr:last-child td{border-bottom:0}
 
 <section class="page" id="commissions">
  <div class="panel" style="margin-bottom:15px">
- <div class="panel-head">
-  <div>
-   <h3>Test Payable Deliveries</h3>
-   <div class="sub">Check completed deliveries available for rider payment.</div>
+  <div class="panel-head">
+   <div>
+    <h3>Test Payable Deliveries</h3>
+    <div class="sub">Check completed deliveries available for rider payment.</div>
+   </div>
+   <button class="btn" id="testWeeklyButton" onclick="testWeeklyPayments()">Test Payable Deliveries</button>
   </div>
-  <button class="btn" onclick="testWeeklyPayments()">Test Payable Deliveries</button>
+  <div class="field">
+   <label for="testRiderId">Rider ID to test</label>
+   <input id="testRiderId" type="number" min="1" value="4">
+  </div>
+  <pre id="weeklyTestResult">Click "Test Payable Deliveries" to check the server.</pre>
  </div>
- <pre id="weeklyTestResult" style="white-space:pre-wrap;font-size:11px;overflow:auto"></pre>
-</div>
+
  <div class="grid" style="margin-top:0">
   <div class="commission-card">
    <small>TOTAL COMMISSION GENERATED</small>
@@ -450,7 +334,6 @@ tr:last-child td{border-bottom:0}
   <button class="btn dark" style="margin-top:14px" onclick="refreshData()">Refresh live data</button>
  </div>
 </section>
-
 </main>
 </div>
 
@@ -465,6 +348,8 @@ tr:last-child td{border-bottom:0}
 <div class="toast" id="toast"></div>
 
 <script>
+'use strict';
+
 const API_URL='https://sifikilefleet.co.za/fleet/api/index.php';
 
 const titles={
@@ -482,14 +367,20 @@ let users=[];
 let deliveries=[];
 let offers=[];
 let report={deliveries:{},financials:{},commission_percent:15};
+let toastTimer=null;
 
 function money(v){
- return 'R'+Number(v||0).toFixed(2);
+ const n=Number(v||0);
+ return 'R'+(Number.isFinite(n)?n:0).toFixed(2);
 }
 
 function esc(s){
  return String(s??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
  }[c]));
 }
 
@@ -497,27 +388,26 @@ function toast(message){
  const t=document.getElementById('toast');
  t.textContent=message;
  t.style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.style.display='none',2800);
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.style.display='none',2800);
 }
 
-
-
+/*
+ * Central API helper.
+ * All authenticated requests use this helper so the browser sends
+ * the existing session cookies to the API.
+ */
 async function api(action,options={}){
  const method=options.method||'GET';
  const params=options.params||{};
- const query=new URLSearchParams({
-  action,
-  ...params
- });
-
+ const query=new URLSearchParams({action,...params});
  const headers={'Accept':'application/json'};
 
- if(options.data){
+ if(options.data!==undefined){
   headers['Content-Type']='application/json';
  }
 
- if(method==='POST' && !['login','logout'].includes(action)){
+ if(method==='POST'&&!['login','logout'].includes(action)){
   if(!csrfToken){
    await getCsrf();
   }
@@ -527,22 +417,25 @@ async function api(action,options={}){
  const response=await fetch(API_URL+'?'+query.toString(),{
   method,
   credentials:'include',
+  cache:'no-store',
   headers,
-  body:options.data?JSON.stringify(options.data):undefined
+  body:options.data!==undefined?JSON.stringify(options.data):undefined
  });
 
+ const body=await response.text();
  let result={};
+
  try{
-  result=await response.json();
+  result=body?JSON.parse(body):{};
  }catch(e){
-  throw new Error('The server returned an invalid response.');
+  throw new Error('The server returned an invalid response: '+body.substring(0,300));
  }
 
  if(!response.ok){
   if(response.status===401){
    showLogin();
   }
-  throw new Error(result.error||'Request failed.');
+  throw new Error(result.error||('Request failed. HTTP '+response.status));
  }
 
  return result;
@@ -551,6 +444,10 @@ async function api(action,options={}){
 async function getCsrf(){
  const result=await api('csrf');
  csrfToken=result.csrf||'';
+
+ if(!csrfToken){
+  throw new Error('The server did not provide a CSRF token. Please sign in again.');
+ }
 }
 
 function showLogin(){
@@ -565,8 +462,9 @@ function showDashboard(){
  document.getElementById('loginScreen').classList.add('hidden');
  document.getElementById('adminApp').classList.remove('hidden');
  document.getElementById('mobilebar').classList.remove('hidden');
- document.getElementById('adminName').textContent=currentUser.name;
- document.getElementById('settingsAdmin').textContent=currentUser.email;
+
+ document.getElementById('adminName').textContent=currentUser.name||'Administrator';
+ document.getElementById('settingsAdmin').textContent=currentUser.email||'';
 }
 
 document.getElementById('loginForm').addEventListener('submit',async function(e){
@@ -574,6 +472,7 @@ document.getElementById('loginForm').addEventListener('submit',async function(e)
 
  const button=document.getElementById('loginButton');
  const error=document.getElementById('loginError');
+
  error.style.display='none';
  button.disabled=true;
  button.textContent='Signing in…';
@@ -588,12 +487,13 @@ document.getElementById('loginForm').addEventListener('submit',async function(e)
   });
 
   if(!result.user||result.user.role!=='admin'){
-   await api('logout',{method:'POST'});
+   try{await api('logout',{method:'POST'});}catch(ignore){}
    throw new Error('This account does not have administrator access.');
   }
 
   currentUser=result.user;
   csrfToken=result.csrf||'';
+
   document.getElementById('loginPassword').value='';
   showDashboard();
   await refreshData();
@@ -618,6 +518,7 @@ async function logout(){
 async function checkSession(){
  try{
   const result=await api('me');
+
   if(!result.user||result.user.role!=='admin'){
    showLogin();
    return;
@@ -625,6 +526,7 @@ async function checkSession(){
 
   currentUser=result.user;
   csrfToken=result.csrf||'';
+
   showDashboard();
   await refreshData();
 
@@ -661,6 +563,8 @@ async function refreshData(){
 }
 
 function showPage(page){
+ if(!titles[page])return;
+
  document.querySelectorAll('.page').forEach(x=>{
   x.classList.toggle('active',x.id===page);
  });
@@ -816,10 +720,7 @@ function userAction(u){
 }
 
 async function changeUserStatus(id,status){
- const message=status==='suspended'?
- 'Suspend this account?':
- 'Activate this account?';
-
+ const message=status==='suspended'?'Suspend this account?':'Activate this account?';
  if(!confirm(message))return;
 
  try{
@@ -917,48 +818,61 @@ async function updateDelivery(id,status){
  }
 }
 
-checkSession();
-
+/*
+ * PAYABLE DELIVERIES TEST
+ *
+ * Important correction:
+ * This uses api() rather than a separate fetch().
+ * Therefore it uses the logged-in administrator session.
+ */
 async function testWeeklyPayments(){
  const output=document.getElementById('weeklyTestResult');
+ const button=document.getElementById('testWeeklyButton');
+ const riderInput=document.getElementById('testRiderId');
 
- output.textContent='Testing the new payable-deliveries endpoint...';
+ const riderId=Number(riderInput.value);
 
- const url=new URL(API_URL);
- url.searchParams.set('action','admin_payable_deliveries');
- url.searchParams.set('rider_id','4');
+ if(!Number.isInteger(riderId)||riderId<1){
+  output.textContent='Please enter a valid rider ID.';
+  return;
+ }
 
- output.textContent='REQUEST:\n'+url.toString()+'\n\nWaiting for server...';
+ button.disabled=true;
+ button.textContent='Testing…';
+ output.textContent='Checking payable deliveries for rider ID '+riderId+'…';
 
  try{
-  const response=await fetch(url.toString(),{
-   method:'GET',
-   credentials:'include',
-   cache:'no-store',
-   headers:{
-    'Accept':'application/json',
-    'Cache-Control':'no-cache'
-   }
+  const data=await api('admin_payable_deliveries',{
+   params:{rider_id:String(riderId)}
   });
-
-  const body=await response.text();
-
-  let data;
-  try{
-   data=JSON.parse(body);
-  }catch(e){
-   throw new Error('Server did not return valid JSON: '+body.substring(0,500));
-  }
 
   output.textContent=
    'REQUESTED ACTION: admin_payable_deliveries\n'+
-   'HTTP STATUS: '+response.status+'\n\n'+
+   'RIDER ID: '+riderId+'\n\n'+
    'SERVER RESPONSE:\n'+
    JSON.stringify(data,null,2);
 
-  }catch(e){
-  output.textContent='TEST FAILED:\n'+e.message;
+  if(data.ok){
+   const count=Array.isArray(data.deliveries)?data.deliveries.length:0;
+   toast('Test successful. '+count+' payable deliveries returned.');
+  }else{
+   toast('The server responded, but did not confirm success.');
+  }
+
+ }catch(e){
+  output.textContent=
+   'TEST FAILED\n\n'+
+   e.message+
+   '\n\nCheck that you are logged in as an administrator and that the PHP endpoint is installed.';
+  toast(e.message);
+
+ }finally{
+  button.disabled=false;
+  button.textContent='Test Payable Deliveries';
  }
-}</script>
+}
+
+checkSession();
+</script>
 </body>
 </html>
