@@ -922,17 +922,43 @@ checkSession();
 async function testWeeklyPayments(){
  const output=document.getElementById('weeklyTestResult');
 
- output.textContent='Testing payable deliveries...';
+ output.textContent='Testing the new payable-deliveries endpoint...';
+
+ const url=new URL(API_URL);
+ url.searchParams.set('action','admin_payable_deliveries');
+ url.searchParams.set('rider_id','4');
+
+ output.textContent='REQUEST:\n'+url.toString()+'\n\nWaiting for server...';
 
  try{
-  const data=await api('admin_payable_deliveries',{
-   params:{rider_id:4}
+  const response=await fetch(url.toString(),{
+   method:'GET',
+   credentials:'include',
+   cache:'no-store',
+   headers:{
+    'Accept':'application/json',
+    'Cache-Control':'no-cache'
+   }
   });
 
-  output.textContent=JSON.stringify(data,null,2);
+  const body=await response.text();
 
- }catch(e){
-  output.textContent='Test failed: '+e.message;
- }}</script>
+  let data;
+  try{
+   data=JSON.parse(body);
+  }catch(e){
+   throw new Error('Server did not return valid JSON: '+body.substring(0,500));
+  }
+
+  output.textContent=
+   'REQUESTED ACTION: admin_payable_deliveries\n'+
+   'HTTP STATUS: '+response.status+'\n\n'+
+   'SERVER RESPONSE:\n'+
+   JSON.stringify(data,null,2);
+
+  }catch(e){
+  output.textContent='TEST FAILED:\n'+e.message;
+ }
+}</script>
 </body>
 </html>
