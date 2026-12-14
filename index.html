@@ -912,20 +912,19 @@ checkSession();
 async function testWeeklyPayments(){
  const output=document.getElementById('weeklyTestResult');
 
- output.textContent='Testing date parameter...';
+ output.textContent='Testing payable deliveries...';
 
  try{
-  const result=await fetch(
-   'https://sifikilefleet.co.za/fleet/api/index.php?action=admin_weekly_payments&week_start=2026-12-07',
-   {credentials:'include'}
-  );
+  const data=await api('admin_payable_deliveries',{
+   params:{rider_id:4}
+  });
 
-  const data=await result.json();
   output.textContent=JSON.stringify(data,null,2);
 
  }catch(e){
   output.textContent='Test failed: '+e.message;
  }
+}
 }</script>
 </body>
 </html>
